@@ -28,7 +28,8 @@ RECEIPT CONFORMANCE  (forgeries rejected, valid receipts accepted)
 
 ENGINE CONFORMANCE  (reference model-computation digests reproduced bit-for-bit)
   [SKIP] tinyllama-1.1b-chat-q4km-once-upon-a-time-20
-  → 0 reproduced, 1 skipped of 1 vectors
+  ...
+  → 0 reproduced, 3 skipped of 3 vectors
 
 CONFORMANT — implementation matches the vitnify-receipt corpus.
 ```
@@ -72,14 +73,16 @@ VITNI_MODEL_DIR=/path/to/gguf/models \
 python -m conformance
 ```
 
-The seed vector is the tier-1 **v2** anchor
-`7a2e28c94c351b8e303e0f8c12a719b8aaa2c94e7233a96b4348a7dc6d341730` —
-TinyLlama-1.1B-Chat Q4_K_M, prompt `"Once upon a time,"`, 20 new tokens, regime
-`vitni-regime-2`. The v2 digest binds the numerical regime; the vector also carries the
-frozen tier-1 **v1** digest `9c0754…f3b0f` for the same run (pre-regime receipts),
-unchanged across the regime-1 → regime-2 move. Under the earlier `vitni-regime-1` this
-run's v2 anchor was `ffebe862…9c88f`. Without the binary and model set, the vector is
-reported `SKIPPED`; it still defines the target every engine is measured against.
+All vectors use TinyLlama-1.1B-Chat Q4_K_M and the prompt `"Once upon a time,"`:
+
+- **20 tokens, `vitni-regime-2.1`:** `e4b18429…1fac6`
+- **1 token, `vitni-regime-2.1`:** `387fd950…e8cea6`. Checks that the first generated token
+  is recorded.
+- **20 tokens, `vitni-regime-2` (frozen):** `7a2e28c9…41730`. Regime-2 left that token out.
+  Kept so old receipts stay checkable; the engine is asked for it with `--regime`.
+
+Without the binary and model, vectors are `SKIPPED`. An engine that answers with the wrong
+regime, tokens, weights or digest **fails**. One that refuses a regime is skipped.
 
 ## Testing a verifier in another language
 

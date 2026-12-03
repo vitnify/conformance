@@ -23,6 +23,10 @@ def load():
     return json.loads(VECTORS.read_text())
 
 
+class Nonconformant(Exception):
+    """The engine answered, and the answer is wrong. A failure, never a skip."""
+
+
 def _reproduce(bin_path: str, model_dir: str, vec: dict) -> str:
     """Invoke the `vitni-receipt` engine binary to recompute a vector's digest.
 
@@ -37,14 +41,18 @@ def _reproduce(bin_path: str, model_dir: str, vec: dict) -> str:
     out = subprocess.run(
         [bin_path, "--gguf", str(model),
          "--prompt", ",".join(map(str, vec["prompt_tokens"])),
-         "--n", str(vec["n_new"]), "--model-id", vec["model_id"]],
+         "--n", str(vec["n_new"]), "--model-id", vec["model_id"]]
+        + (["--regime", vec["regime"]] if vec.get("legacy") else []),
         capture_output=True, text=True, timeout=600,
     )
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or f"exit {out.returncode}")
     result = json.loads(out.stdout.strip().splitlines()[-1])
     if "regime" in vec and result.get("regime") != vec["regime"]:
-        raise RuntimeError(f"regime mismatch: engine {result.get('regime')!r} != vector {vec['regime']!r}")
+        raise Nonconformant(f"regime mismatch: engine {result.get('regime')!r} != vector {vec['regime']!r}")
+    for key in ("weights_hash", "tokens", "model_digest_v1"):
+        if key in vec and result.get(key) != vec[key]:
+            raise Nonconformant(f"{key} mismatch: engine {result.get(key)!r} != vector {vec[key]!r}")
     return result["model_digest"]
 
 
@@ -65,6 +73,8 @@ def run():
         try:
             got = _reproduce(bin_path, model_dir, vec)
             results.append((vec["id"], expect, got, got == expect))
+        except Nonconformant as e:
+            results.append((vec["id"], expect, f"FAILED ({e})", False))
         except Exception as e:
             results.append((vec["id"], expect, f"SKIPPED ({type(e).__name__}: {e})", None))
     passed = all(r[3] is not False for r in results)   # None (skipped) does not fail the tier

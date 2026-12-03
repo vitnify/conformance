@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Engine vectors moved to `vitni-regime-2.1`**, which records the first generated token.
+  Added a one-token vector. The regime-2 vector is kept, frozen.
+- **Wrong answers now fail.** A regime mismatch was reported as `SKIPPED`, so an out-of-date
+  engine still passed. Recorded tokens, weights hash and v1 digest are checked too.
+
 ## 0.3.1 — 2026-10-16
 
 - **Engine vector re-pinned to `vitni-regime-2`.** The reference `model_digest` for the
