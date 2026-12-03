@@ -3,17 +3,47 @@
   "domain_separator": "vitnify-receipt v2",
   "vectors": [
     {
-      "id": "tinyllama-1.1b-chat-q4km-once-upon-a-time-20",
       "model": "TinyLlama-1.1B-Chat, Q4_K_M GGUF",
       "model_id": "tinyllama-1.1b-chat-Q4_K_M",
       "weights_hash": "ab7591e1ec49cb5dce27865d31d436091a433a3e807e9920a572c42dda294b0d",
       "prompt_tokens": [1, 9038, 2501, 263, 931, 29892],
       "prompt_text": "Once upon a time,",
+      "id": "tinyllama-1.1b-chat-q4km-once-upon-a-time-20",
+      "n_new": 20,
+      "regime": "vitni-regime-2.1",
+      "tokens": [727, 471, 263, 4123, 6114, 4257, 365, 2354, 29889, 365, 2354, 471, 263, 2924, 322, 9914, 10752, 29892, 2337, 3063],
+      "model_digest": "e4b18429abbf09615a3d2f1f2dd72ad04f951a8d51156c8631653436e421fac6",
+      "model_digest_v1": "605edc139cc2f94fbfe15c77b62d310079ce46c09f817e133b1f588ed71c2fc1",
+      "notes": "Records from the first generated token. model_digest_v1 carries no regime; it is the v1 digest of these recorded tokens."
+    },
+    {
+      "model": "TinyLlama-1.1B-Chat, Q4_K_M GGUF",
+      "model_id": "tinyllama-1.1b-chat-Q4_K_M",
+      "weights_hash": "ab7591e1ec49cb5dce27865d31d436091a433a3e807e9920a572c42dda294b0d",
+      "prompt_tokens": [1, 9038, 2501, 263, 931, 29892],
+      "prompt_text": "Once upon a time,",
+      "id": "tinyllama-1.1b-chat-q4km-once-upon-a-time-1",
+      "n_new": 1,
+      "regime": "vitni-regime-2.1",
+      "tokens": [727],
+      "model_digest": "387fd950996b70ff9b88c3e5b21e00bd49e5709fcf1ba77b1a11df2137e8cea6",
+      "model_digest_v1": "4a28a3f6f22d0b3e6756838c6434b27add096f7088ce97c4c6261779f3d673cc",
+      "notes": "A one-token answer must record that token. Records from the first generated token. model_digest_v1 carries no regime; it is the v1 digest of these recorded tokens."
+    },
+    {
+      "model": "TinyLlama-1.1B-Chat, Q4_K_M GGUF",
+      "model_id": "tinyllama-1.1b-chat-Q4_K_M",
+      "weights_hash": "ab7591e1ec49cb5dce27865d31d436091a433a3e807e9920a572c42dda294b0d",
+      "prompt_tokens": [1, 9038, 2501, 263, 931, 29892],
+      "prompt_text": "Once upon a time,",
+      "id": "tinyllama-1.1b-chat-q4km-once-upon-a-time-20-regime-2",
       "n_new": 20,
       "regime": "vitni-regime-2",
+      "tokens": [471, 263, 4123, 6114, 4257, 365, 2354, 29889, 365, 2354, 471, 263, 2924, 322, 9914, 10752, 29892, 2337, 3063, 363],
       "model_digest": "7a2e28c94c351b8e303e0f8c12a719b8aaa2c94e7233a96b4348a7dc6d341730",
       "model_digest_v1": "9c0754458633e863e0fb5bb2bd00df0d8b813934687b9a4097a1a9a4179f3b0f",
-      "notes": "model_digest is tier-1 v2 under vitni-regime-2 (binds the regime); model_digest_v1 is the frozen tier-1 v1 digest for the same run, unchanged across the regime-1 -> regime-2 move, retained for pre-regime receipts. Under the earlier vitni-regime-1 this run's v2 model_digest was ffebe8620f3a78009317c2d72fcc373b4b3cd5c63ba424f6776a2007e119c88f."
+      "notes": "FROZEN. Regime-2 left out the first generated token; kept so its receipts stay checkable. model_digest is tier-1 v2 under vitni-regime-2 (binds the regime); model_digest_v1 is the frozen tier-1 v1 digest for the same run, unchanged across the regime-1 -> regime-2 move, retained for pre-regime receipts. Under the earlier vitni-regime-1 this run's v2 model_digest was ffebe8620f3a78009317c2d72fcc373b4b3cd5c63ba424f6776a2007e119c88f.",
+      "legacy": true
     }
   ]
 }
